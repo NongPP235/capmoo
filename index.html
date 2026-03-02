@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ระบบช่วยเขียนอัจฉริยะ (AI Writing Workspace)</title>
+    <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="navbar">
+        <div class="nav-left">
+            <div class="logo-box">อ</div>
+            <h1 class="nav-title">ระบบช่วยเขียนอัจฉริยะ (AI Writing Workspace)</h1>
+        </div>
+        <div class="nav-right">
+            <a href="#" class="nav-link">ประวัติการเขียน</a>
+            <button class="btn-login">เข้าสู่ระบบ</button>
+        </div>
+    </header>
+
+    <main class="app-container">
+        
+        <aside class="sidebar">
+            <div class="form-group">
+                <label for="prompt">หัวข้อหรือคำสั่ง (Prompt)</label>
+                <textarea id="prompt" rows="5" placeholder="เช่น: เขียนเรียงความเรื่องผลกระทบของภาวะโลกร้อนต่อเกษตรกรไทย..."></textarea>
+            </div>
+
+            <div class="form-group">
+                <label for="type">ประเภทงานเขียน</label>
+                <select id="type">
+                    <option value="essay">เรียงความ (Essay)</option>
+                    <option value="article">บทความ (Article)</option>
+                    <option value="email">อีเมล (Email)</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="tone">โทนและสไตล์</label>
+                <select id="tone">
+                    <option value="formal">เป็นทางการ (Formal)</option>
+                    <option value="casual">เป็นกันเอง (Casual)</option>
+                    <option value="creative">สร้างสรรค์ (Creative)</option>
+                </select>
+            </div>
+
+            <button class="btn-primary" id="btn-generate">
+                <i class="fa-solid fa-bolt"></i> สร้างเนื้อหา (Generate)
+            </button>
+            
+            <button class="btn-secondary" id="btn-analyze">
+                <i class="fa-regular fa-clipboard"></i> วิเคราะห์และรับคำแนะนำ
+            </button>
+
+            <p class="helper-text">* ระบบจะประมวลผลตามบริบทและหลักไวยากรณ์ไทยที่ถูกต้อง</p>
+        </aside>
+
+        <section class="workspace">
+            <div class="editor-container">
+                <div class="editor-toolbar">
+                    <div class="toolbar-left">
+                        <button class="toolbar-btn font-weight-bold">B</button>
+                        <button class="toolbar-btn font-italic">/</button>
+                        <button class="toolbar-btn font-underline"><u>U</u></button>
+                        <div class="divider"></div>
+                        <button class="toolbar-btn text-format">จัดย่อหน้า</button>
+                    </div>
+                    <div class="toolbar-right">
+                        <span class="word-count" id="word-count">จำนวนคำ: 0 คำ</span>
+                        <a href="#" class="download-link" id="btn-download">ดาวน์โหลดเป็น PDF</a>
+                    </div>
+                </div>
+
+                <textarea id="editor" class="editor-textarea" placeholder="เนื้อหาที่สร้างโดย AI จะปรากฏที่นี่... หรือคุณสามารถเริ่มพิมพ์ได้ทันที"></textarea>
+            </div>
+        </section>
+
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

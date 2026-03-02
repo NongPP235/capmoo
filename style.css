@@ -1,0 +1,291 @@
+/* กำหนดค่าพื้นฐาน */
+:root {
+    --primary-color: #2ecc71; /* Emerald Green - สีเขียวมรกตหลัก */
+    --primary-hover: #27ae60;
+    --secondary-accent: #2980b9; /* Belize Hole Blue - สีฟ้าเข้มเป็นรอง */
+    --bg-color: #f4faff; /* Light Cyan/Sky Blue - สีฟ้าอ่อนพื้นหลังหลัก */
+    --sidebar-bg: #f0fff4; /* Light Green/Honeydew - สีเขียวอ่อนพื้นหลัง Sidebar */
+    --text-dark: #333333;
+    --text-light: #777777;
+    --border-color: #c3e0c5; /* Light Green Gray - เส้นขอบโทนเขียวอ่อน */
+    --btn-secondary-bg: #d5e8d4; /* Light Emerald Green - สีเขียวอ่อนปุ่มรอง */
+    --btn-login-bg: #ebfaf0; /* Lightest Emerald - สีเขียวอ่อนสุดปุ่ม Login */
+    --btn-login-text: #27ae60; /* Darker Green - สีเขียวเข้มข้อความปุ่ม Login */
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Sarabun', sans-serif;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-dark);
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+/* แถบเมนูด้านบน */
+.navbar {
+    background-color: #ffffff;
+    height: 60px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 24px;
+    border-bottom: 1px solid var(--border-color);
+    flex-shrink: 0;
+}
+
+.nav-left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.logo-box {
+    width: 32px;
+    height: 32px;
+    background-color: var(--primary-color);
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 6px;
+    font-weight: bold;
+    font-size: 18px;
+}
+
+.nav-title {
+    font-size: 18px;
+    font-weight: 600;
+}
+
+.nav-right {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.nav-link {
+    text-decoration: none;
+    color: var(--text-dark);
+    font-size: 14px;
+}
+
+.btn-login {
+    background-color: var(--btn-login-bg);
+    color: var(--btn-login-text);
+    border: none;
+    padding: 8px 16px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 500;
+    transition: background-color 0.2s;
+}
+
+.btn-login:hover {
+    background-color: #c9f5d3;
+}
+
+/* โครงสร้างเนื้อหาหลัก */
+.app-container {
+    display: flex;
+    flex: 1;
+    overflow: hidden;
+}
+
+/* แถบด้านข้าง (Sidebar) */
+.sidebar {
+    width: 320px;
+    background-color: var(--sidebar-bg);
+    border-right: 1px solid var(--border-color);
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    overflow-y: auto;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.form-group label {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text-dark);
+}
+
+.form-group textarea,
+.form-group select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    font-size: 14px;
+    outline: none;
+    transition: border-color 0.2s;
+    resize: none;
+}
+
+.form-group textarea::placeholder {
+    color: #aaaaaa;
+}
+
+.form-group textarea:focus,
+.form-group select:focus {
+    border-color: var(--secondary-accent);
+}
+
+.btn-primary {
+    background-color: var(--primary-color);
+    color: white;
+    border: none;
+    padding: 12px;
+    border-radius: 6px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    margin-top: 10px;
+    transition: background-color 0.2s;
+}
+
+.btn-primary:hover {
+    background-color: var(--primary-hover);
+}
+
+.btn-secondary {
+    background-color: var(--btn-secondary-bg);
+    color: var(--text-dark);
+    border: 1px solid var(--border-color);
+    padding: 12px;
+    border-radius: 6px;
+    font-size: 15px;
+    font-weight: 500;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    transition: background-color 0.2s;
+}
+
+.btn-secondary:hover {
+    background-color: #c4dbb9;
+}
+
+.helper-text {
+    font-size: 11px;
+    color: #999999;
+    text-align: center;
+    margin-top: 10px;
+    line-height: 1.5;
+}
+
+/* พื้นที่เขียนงาน (Workspace) */
+.workspace {
+    flex: 1;
+    padding: 30px;
+    display: flex;
+    justify-content: center;
+}
+
+.editor-container {
+    background-color: white;
+    width: 100%;
+    max-width: 900px;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
+}
+
+/* แถบเครื่องมือ Editor */
+.editor-toolbar {
+    height: 50px;
+    border-bottom: 1px solid var(--border-color);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 16px;
+    background-color: #fafafa;
+    border-radius: 8px 8px 0 0;
+}
+
+.toolbar-left, .toolbar-right {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.toolbar-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 15px;
+    color: var(--text-dark);
+    padding: 4px 8px;
+    border-radius: 4px;
+}
+
+.toolbar-btn:hover {
+    background-color: #eeeeee;
+}
+
+.font-weight-bold { font-weight: bold; }
+.font-italic { font-style: italic; font-family: serif; }
+.text-format { font-size: 14px; }
+
+.divider {
+    width: 1px;
+    height: 20px;
+    background-color: var(--border-color);
+    margin: 0 4px;
+}
+
+.word-count {
+    font-size: 12px;
+    color: var(--text-light);
+}
+
+.download-link {
+    font-size: 12px;
+    color: var(--secondary-accent);
+    text-decoration: none;
+    font-weight: 500;
+}
+
+.download-link:hover {
+    text-decoration: underline;
+}
+
+/* ช่องพิมพ์งาน */
+.editor-textarea {
+    flex: 1;
+    width: 100%;
+    border: none;
+    padding: 24px 30px;
+    font-size: 16px;
+    line-height: 1.8;
+    color: var(--text-dark);
+    outline: none;
+    resize: none;
+    border-radius: 0 0 8px 8px;
+}
+
+.editor-textarea::placeholder {
+    color: #cccccc;
+    font-style: italic;
+}
